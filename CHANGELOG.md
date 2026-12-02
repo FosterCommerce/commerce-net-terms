@@ -1,6 +1,6 @@
 # Release Notes for Net Terms
 
-## Unreleased
+## 2.0.0 - 2026-12-02
 
 ### Added
 - Added the “Invoice number prefix” and “First invoice number” settings.
