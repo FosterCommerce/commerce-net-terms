@@ -18,6 +18,7 @@
 - Added `NetTerms::partialPayment()`, `withPartialPaymentLock()`, `withPartialRefundLock()`, `authorizePartial()`, `getPartialAuthorization()`, `resizeAuthorization()`, `resizePartialAuthorization()` and `releaseAuthorization()`, `Ledger::authorize()`, `getAuthorization()`, `getReservedByBuyers()`, `resizeAuthorization()`, `releaseAuthorization()` and `captureAuthorization()`, `CreditOrders::hasPartialPaymentHistory()`, the `EntryStatus` enum, and `Entry::$status` and `Entry::$authorizationHash`.
 
 ### Changed
+- The Net Terms gateway and its payment form now leave out accounts with a credit limit of 0.
 - Invoices are now issued from a “New invoice” page, and `net-terms/invoices/issue` skips accounts with a draft.
 - New invoice numbers now start with `INV-`. To keep `CL-`, set “Invoice number prefix” to `CL-`.
 - Net Terms’ settings are now in **Net Terms -> Settings**.

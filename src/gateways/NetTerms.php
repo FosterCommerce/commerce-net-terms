@@ -106,7 +106,7 @@ class NetTerms extends Gateway
 			'account' => $buyer->getAccount(),
 			'availableCredit' => $accounts->getAvailableCredit($buyer),
 			'canCharge' => $accounts->canCharge($buyer, Amounts::toMoney($paymentAmount, $buyer->getAccount()->getCurrency())),
-		], $accounts->getBuyersForOrder($order)) : [];
+		], $this->getOfferedBuyers($order)) : [];
 
 		return Craft::$app->getView()->renderTemplate('net-terms/_gateway/payment-form', [
 			'gateway' => $this,
@@ -155,7 +155,7 @@ class NetTerms extends Gateway
 		}
 
 		// Show it to every active buyer, so the form can say why a charge is refused
-		return Plugin::getInstance()->getAccounts()->getBuyersForOrder($order) !== [];
+		return $this->getOfferedBuyers($order) !== [];
 	}
 
 	/**
@@ -485,6 +485,19 @@ class NetTerms extends Gateway
 		}
 
 		return array_column($buyers, null, 'accountId')[(int) $form->accountId] ?? null;
+	}
+
+	/**
+	 * The order's buyers, leaving out accounts with a $0 credit limit, since those refuse every charge.
+	 *
+	 * @return list<Buyer>
+	 */
+	private function getOfferedBuyers(Order $order): array
+	{
+		return array_values(array_filter(
+			Plugin::getInstance()->getAccounts()->getBuyersForOrder($order),
+			static fn (Buyer $buyer): bool => $buyer->getAccount()->creditLimit?->isZero() !== true,
+		));
 	}
 
 	/**

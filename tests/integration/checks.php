@@ -661,6 +661,17 @@ try {
 
 	$payingUserId = $outsider->id;
 	check('the gateway is offered when the order fits', fn (): true|string => $gateway->availableForUseWithOrder($order) ? true : 'hidden');
+	check('the gateway is hidden on a $0 credit limit', function () use ($gateway, $order, $gatewayAccount, $accounts, $currency): true|string {
+		$creditLimit = $gatewayAccount->creditLimit;
+		$gatewayAccount->creditLimit = Amounts::zero($currency);
+
+		$accounts->saveAccount($gatewayAccount);
+		$offered = $gateway->availableForUseWithOrder($order);
+		$gatewayAccount->creditLimit = $creditLimit;
+		$accounts->saveAccount($gatewayAccount);
+
+		return $offered ? 'offered' : true;
+	});
 	check('paying with the gateway succeeds', fn (): string|true => pay($order) ?? true);
 	check('the order is paid in full', function () use ($order): bool|string {
 		$paidOrder = expect(Order::find()->id($order->id)->one(), Order::class);

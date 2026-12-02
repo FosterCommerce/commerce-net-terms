@@ -112,7 +112,7 @@
 	align-items: center;
 	gap: 8px;
 	text-decoration: none;
-	color: var(--medium-text-color);
+	color: #8f98a3;
 	font-size: 12px;
 	transition: color 0.2s ease;
 }
@@ -140,7 +140,7 @@
 .fc-fc-logo {
 	width: 100px;
 	height: 25px;
-	color: var(--medium-text-color);
+	color: #b9bfc6;
 	transition: color 0.3s ease;
 }
 

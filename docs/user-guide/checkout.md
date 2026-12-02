@@ -7,6 +7,7 @@ What a buyer sees at checkout, what a charge does, and how refunds change the ac
 The Net Terms gateway is listed with the store's other payment methods, under the name it has in **Commerce -> Settings -> Gateways**, when all of these are true:
 
 - The order's customer is an active buyer on an account in the order's store, and on the storefront is signed in. In the control panel, staff charge the customer's accounts, not their own. A site module can charge a different user; see [company accounts](../dev-guide/company-accounts.md).
+- The account's credit limit isn't 0. A customer on more than one account doesn't see the accounts with a 0 limit.
 - The order isn't already complete. A completed order's balance is paid another way.
 - The gateway's own conditions in **Commerce -> Settings -> Gateways** match the order.
 
